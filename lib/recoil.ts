@@ -1,8 +1,5 @@
-import { atom } from "recoil"
+import { atom } from "jotai"
 
-const loadingState = atom({
-  key: "loadingState",
-  default: false,
-})
+const loadingState = atom(false)
 
 export { loadingState }

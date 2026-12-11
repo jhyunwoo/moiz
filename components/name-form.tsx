@@ -5,7 +5,7 @@ import { loadingState } from "@/lib/recoil"
 import { useSession } from "next-auth/react"
 import { useEffect, useState } from "react"
 import { useForm, SubmitHandler } from "react-hook-form"
-import { useSetRecoilState } from "recoil"
+import { useSetAtom } from "jotai"
 
 interface Inputs {
   name: string
@@ -14,7 +14,7 @@ interface Inputs {
 export default function NameForm() {
   const { data: session } = useSession()
   const [nickname, setNickname] = useState(true)
-  const setLoading = useSetRecoilState(loadingState)
+  const setLoading = useSetAtom(loadingState)
 
   const {
     register,

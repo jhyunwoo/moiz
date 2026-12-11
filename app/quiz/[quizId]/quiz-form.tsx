@@ -8,7 +8,7 @@ import useRanking from "@/lib/use-ranking"
 import Image from "next/image"
 import { useEffect, useState } from "react"
 import { SubmitHandler, useForm } from "react-hook-form"
-import { useSetRecoilState } from "recoil"
+import { useSetAtom } from "jotai"
 
 interface Inputs {
   answer: string
@@ -23,7 +23,7 @@ export default function QuizForm({ quizId }: { quizId: string }) {
   }>()
   const { ranking } = useRanking(quizId)
 
-  const setLoading = useSetRecoilState(loadingState)
+  const setLoading = useSetAtom(loadingState)
 
   const {
     register,
