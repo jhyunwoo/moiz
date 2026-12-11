@@ -2,7 +2,8 @@ import NameForm from "@/components/name-form"
 import { prisma } from "@/lib/prisma"
 import QuizForm from "./quiz-form"
 
-export default async function Quiz({ params }: { params: { quizId: string } }) {
+export default async function Quiz(props: { params: Promise<{ quizId: string }> }) {
+  const params = await props.params;
   const quiz = await prisma.quiz.findUnique({
     where: {
       id: params.quizId,
